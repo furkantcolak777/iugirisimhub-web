@@ -7,11 +7,20 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
+# Streamlit'in kendi kaydırma çubuğunu kilitleyip kontrolü tamamen siteye veriyoruz
 st.markdown("""
     <style>
         #MainMenu, header, footer {visibility: hidden;}
+        .stApp {overflow: hidden;}
         .block-container {padding: 0 !important; max-width: 100% !important;}
-        iframe {display: block;}
+        iframe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            border: none;
+        }
     </style>
 """, unsafe_allow_html=True)
 
@@ -274,4 +283,4 @@ Object.entries(FD).forEach(([k,fs])=>{
 </html>
 """
 
-components.html(html_code, height=3400, scrolling=True)
+components.html(html_code, height=1000, scrolling=True)
