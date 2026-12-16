@@ -475,6 +475,20 @@ input:focus-visible+.seg{outline:2px solid var(--gold);outline-offset:3px}
   .ft{height:9rem}
   #kurucu.snap-sec{min-height:calc(100dvh - var(--hd-h,4.3rem) - 9rem)}
 }
+
+/* ===== Dinamik Ada efekti: yalnızca üst duyuru bandı (#ann-bar) ===== */
+#ann-bar button{position:relative;isolation:isolate;transition:color .2s,transform .55s cubic-bezier(.34,1.56,.64,1)}
+#ann-bar button::before{
+  content:"";position:absolute;z-index:-1;inset:0;border-radius:999px;
+  background:#14040a;border:1px solid rgba(229,194,135,.4);
+  box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(247,243,238,.07);
+  opacity:0;transform:scale(.8,.62);
+  transition:inset .6s cubic-bezier(.34,1.56,.64,1),transform .6s cubic-bezier(.34,1.56,.64,1),opacity .25s ease;
+}
+#ann-bar button:hover,#ann-bar button:focus-visible{transform:scale(1.02,1)}
+#ann-bar button:hover::before,#ann-bar button:focus-visible::before,#ann-bar button:active::before{inset:-.34rem -.85rem;opacity:1;transform:none}
+#ann-bar button:active{transform:scale(.97,1.06);transition-duration:.12s,.12s}
+@media(prefers-reduced-motion:reduce){#ann-bar button,#ann-bar button::before{transition:none!important}}
 </style>
 </head>
 <body>
@@ -730,6 +744,48 @@ if('IntersectionObserver' in window){
   revs.forEach(el=>el.classList.add('visible'));
 }
 
+/* Genie (Cin) efekti: başvuru penceresi tıklanan butondan açılır, o butona kapanır */
+let genieOrigin=null;
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-modal],#join-pool-btn');if(t)genieOrigin=t;},true);
+const genieReduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const genieFrames=(el)=>{
+  const md=$('.md',el);if(!md)return null;
+  const o=genieOrigin&&genieOrigin.isConnected?genieOrigin.getBoundingClientRect():null;
+  if(!o||!o.width||!o.height)return null;
+  const m=md.getBoundingClientRect();if(!m.width||!m.height)return null;
+  const dx=o.left+o.width/2-(m.left+m.width/2),dy=o.top+o.height/2-(m.top+m.height/2);
+  const sx=Math.max(.04,o.width/m.width),sy=Math.max(.03,o.height/m.height);
+  const up=dy<0; // buton pencerenin üstündeyse dar kenar üstte olur
+  const pinch=k=>up?`polygon(${50-k}% 0,${50+k}% 0,100% 100%,0 100%)`:`polygon(0 0,100% 0,${50+k}% 100%,${50-k}% 100%)`;
+  const full='polygon(0 0,100% 0,100% 100%,0 100%)';
+  return {md,frames:[
+    {transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,clipPath:pinch(6),opacity:0,offset:0},
+    {transform:`translate(${dx*.4}px,${dy*.4}px) scale(${sx+(1-sx)*.35},${sy+(1-sy)*.18})`,clipPath:pinch(26),opacity:1,offset:.38},
+    {transform:`translate(${dx*.08}px,${dy*.08}px) scale(${sx+(1-sx)*.9},${sy+(1-sy)*.75})`,clipPath:pinch(44),opacity:1,offset:.7},
+    {transform:'none',clipPath:full,opacity:1,offset:1}]};
+};
+const genieOpen=el=>{
+  el._g=(el._g||0)+1;el.style.pointerEvents='';
+  el.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  if(genieReduced())return;
+  el.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
+  const g=genieFrames(el);
+  if(g)g.md.animate(g.frames,{duration:620,easing:'cubic-bezier(.22,.8,.26,1)'});
+  else $('.md',el)&&$('.md',el).animate([{opacity:0,transform:'scale(.94) translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+};
+const genieClose=el=>{
+  const gen=el._g=(el._g||0)+1;
+  const done=()=>{if(el._g!==gen)return;el.hidden=true;el.style.pointerEvents='';el.getAnimations({subtree:true}).forEach(a=>a.cancel());};
+  if(genieReduced()){done();return;}
+  el.style.pointerEvents='none';
+  const g=genieFrames(el);
+  const f=el.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-in',fill:'forwards'});
+  let a=null;
+  if(g)a=g.md.animate(g.frames,{duration:460,easing:'cubic-bezier(.3,.1,.5,1)',direction:'reverse',fill:'forwards'});
+  else if($('.md',el))a=$('.md',el).animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.94) translateY(14px)'}],{duration:320,fill:'forwards'});
+  Promise.all([f.finished,a?a.finished:null]).then(done,()=>{});
+};
+
 /* Modal & inert yönetimi */
 let cur,last;
 const bgNodes=()=>[$('#ann-bar'),$('#site-hd'),$('#top'),$('#site-ft')].filter(Boolean);
@@ -737,11 +793,12 @@ const setInert=v=>bgNodes().forEach(n=>{if(v)n.setAttribute('inert','');else n.r
 const op=el=>{
   last=document.activeElement;cur=el;el.hidden=false;
   document.body.style.overflow='hidden';setInert(true);
+  genieOpen(el);
   ($('[role=tab][aria-selected=true]',el)||$('.x',el)).focus();
 };
 const cl=()=>{
   if(!cur)return;
-  cur.hidden=true;cur=null;
+  genieClose(cur);cur=null;
   document.body.style.overflow='';setInert(false);
   if(last)last.focus();
 };
