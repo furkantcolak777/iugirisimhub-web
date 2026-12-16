@@ -489,16 +489,19 @@ input:focus-visible+.seg{outline:2px solid var(--gold);outline-offset:3px}
 #ann-bar button:hover::before,#ann-bar button:focus-visible::before,#ann-bar button:active::before{inset:-.34rem -.85rem;opacity:1;transform:none}
 #ann-bar button:active{transform:scale(.97,1.06);transition-duration:.12s,.12s}
 @media(prefers-reduced-motion:reduce){#ann-bar button,#ann-bar button::before{transition:none!important}}
-/* ===== Yalnızca telefon: buton grupları alt alta ===== */
+/* ===== Yalnızca telefon: en alttaki footer butonları zarif alt alta ===== */
 @media (max-width:639px){
-  .hero-actions,
   .ft-in > div:last-child{
+    display:flex;
     flex-direction:column;
+    align-items:stretch;
+    gap:.55rem;
     width:100%;
   }
-  .hero-actions .btn,
   .ft-in > div:last-child .btn{
     width:100%;
+    padding:.62rem 1.1rem;
+    font-size:.86rem;
   }
 }
 
@@ -793,7 +796,7 @@ const genieOpen=el=>{
   el._g=(el._g||0)+1;el.style.pointerEvents='';
   el.getAnimations({subtree:true}).forEach(a=>a.cancel());
   if(genieReduced())return;
-  el.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
+  el.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
   const g=genieFrames(el);
   if(g)g.md.animate(g.frames,{duration:280,easing:'cubic-bezier(.2,1,.3,1)'});
   else $('.md',el)&&$('.md',el).animate([{opacity:0,transform:'scale(.94) translateY(14px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,1,.3,1)'});
