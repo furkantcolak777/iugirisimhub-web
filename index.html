@@ -902,7 +902,7 @@ function renderEcoForm(){
     <div class="fl"><label for="e-tel">Telefon Numarası</label><input id="e-tel" name="tel" type="tel" class="in" placeholder="05XX XXX XX XX"><span class="hint">Sadece topluluk koordinasyonu içindir, spam yapılmaz.</span><small class="er" id="e-tele"></small></div>
     <div class="fl"><label for="e-mail">E-posta</label><input id="e-mail" name="mail" type="email" class="in" placeholder="ornek@ogr.iu.edu.tr"><small class="er" id="e-maile"></small></div>
     <fieldset class="fl"><legend>Yetkinlik etiketleri</legend><div class="sg">
-      ${['Yazılım & AI','Ürün & Tasarım','İş Geliştirme','Finans & Analiz','Pazarlama & Büyüme','Sürdürülebilirlik'].map(x=>`<label><input type="checkbox" class="sr" name="sk" value="${x}"><span class="seg">${x}</span></label>`).join('')}
+      ${['Yazılım / AI','İş Geliştirme / Satış','Finans / Operasyon','UI/UX Tasarım','Sektör Uzmanlığı'].map(x=>`<label><input type="checkbox" class="sr" name="sk" value="${x}"><span class="seg">${x}</span></label>`).join('')}
     </div><small class="er" id="e-ske"></small></fieldset>
     <div class="fl"><label for="e-why">Kısa motivasyon</label><textarea id="e-why" name="why" rows="2" class="in" placeholder="Hub’a neden katılmak istiyorsun?"></textarea><small class="er" id="e-whye"></small></div>
 
