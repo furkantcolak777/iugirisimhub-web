@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 p{margin:0}
 h1,h2,h3{margin:0}
 
-.wrap{width:min(1380px,92vw);margin-inline:auto}
+.wrap{width:min(1120px,86vw);margin-inline:auto}
 .sec{padding-block:clamp(3rem,6vh,5.5rem)}
 .mono{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;letter-spacing:.1em}
 .ser{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
@@ -403,7 +403,7 @@ input:focus-visible+.seg{outline:2px solid var(--gold);outline-offset:3px}
     scroll-snap-type:y proximity;
     scroll-padding-top:var(--hd-h,4.3rem);
   }
-  .wrap{width:min(92vw,98.6rem)}
+  .wrap{width:min(86vw,76rem)}
   .hd-in{flex-wrap:nowrap}
   .nav{order:0;width:auto;padding-top:0;-webkit-mask-image:none;mask-image:none}
 
@@ -561,7 +561,6 @@ addEventListener('error',function(e){window.__errs.push(e.message+' (satır '+e.
   <section class="hero-sec snap-sec">
     <div class="wrap hero-grid">
       <div>
-        <p class="lab reveal visible" style="--d:0">İSTANBUL ÜNİVERSİTESİ · VENTURE STUDIO &amp; EKOSİSTEM</p>
         <h1 class="h1 reveal visible" style="margin-top:1.35rem;--d:1">Fikirler sadece konuşulmaz; <span class="ser">geliştirilir</span> ve hayata geçirilir.</h1>
         <p class="hero-sub reveal visible" style="--d:2">Her hafta kampüsteki açık üretim masalarında fikirleri çalışan prototiplere ve doğrulanmış iş modellerine dönüştürüyoruz. İster teknik yetkinliğinle bir ekibe katıl, ister kendi projen için ilk kurucu ortağını bul.</p>
         <div class="hero-actions reveal visible" style="--d:3">
@@ -606,7 +605,6 @@ addEventListener('error',function(e){window.__errs.push(e.message+' (satır '+e.
   <!-- Vizyon İlkeleri -->
   <section id="vizyon" class="sec snap-sec">
     <div class="wrap">
-      <p class="lab reveal">RESMÎ VİZYON İLKELERİ</p>
       <h2 class="h2 reveal" style="margin-top:.9rem;max-width:48rem;--d:1">Girişimcilik dünyasında sadece var olmayın, <span class="ser gd">iz bırakın.</span></h2>
       <div id="bn" class="bento"></div>
     </div>
@@ -616,7 +614,6 @@ addEventListener('error',function(e){window.__errs.push(e.message+' (satır '+e.
   <section id="formatlar" class="sec snap-sec">
     <div class="wrap fmt-grid">
       <div class="reveal">
-        <p class="lab">KALICI ÜRETİM FORMATLARI</p>
         <h2 class="h2" style="margin-top:.9rem">Etkinlik broşürü değil, müfredat.</h2>
         <p style="margin-top:1.15rem;max-width:34ch;color:var(--mut)">Her dönem yeniden açılan beş format. 1. sınıftan lisansüstüne herkesin anlayabileceği sade, uygulamalı bir üretim düzeni.</p>
       </div>
@@ -627,7 +624,6 @@ addEventListener('error',function(e){window.__errs.push(e.message+' (satır '+e.
   <!-- Odak Alanları Vitrini (Örnek sahte projeler yerine açık çağrı vitrini) -->
   <section id="odak" class="sec snap-sec">
     <div class="wrap">
-      <p class="lab reveal">BU DÖNEM MASADAKİ ODAK ALANLARI</p>
       <h2 class="h2 reveal" style="margin-top:.9rem;--d:1">Fikrin varsa ilk ekibi kuralım.</h2>
       <p class="reveal" style="margin-top:1rem;max-width:42rem;color:var(--mut);--d:2">Henüz vitrine çıkmış hazır proje beklemiyoruz; ilk ürünleri bu dönem birlikte inşa ediyoruz. İlgilendiğin alana tıklayıp doğrudan ön değerlendirmeye başvurabilirsin.</p>
       <div id="pj" class="focus-grid"></div>
@@ -637,7 +633,6 @@ addEventListener('error',function(e){window.__errs.push(e.message+' (satır '+e.
   <!-- Kurucu Eşleştirme -->
   <section id="kurucu" class="sec snap-sec">
     <div class="wrap">
-      <p class="lab reveal">KURUCU EŞLEŞTİRME &amp; EKİP MİMARI</p>
       <h2 class="h2 reveal" style="margin-top:.9rem;--d:1">Eksik halkayı bul.</h2>
       <p class="reveal" style="margin-top:1rem;max-width:42rem;color:var(--mut);--d:2">Elindeki yetkinlikleri işaretle; ideal kurucu ortağını çıkaralım ve seçtiğin yetkinlikleri doğrudan havuz formuna aktaralım.</p>
       <div class="match-grid reveal" style="--d:2">
@@ -864,14 +859,13 @@ const V=[
 ['Ekosisteme Yön Veren Gençlik',"Türkiye'de ve dünyada gençlerin girişimcilik ekosistemine yön verebildiği güçlü bir topluluk olmayı hedefleriz.",'Kampüs sınırlarını aşan ulusal ve küresel vizyon.'],
 ['Birlikte Büyüme Kültürü','Çünkü biz, geleceğin girişimcilerinin bugün birlikte büyüdüğüne inanıyoruz.','Kolektif zekâ ve akran öğrenmesi ağı.']];
 const STEPS=`<div class="steps-flow">
-  <div class="step-box"><div class="mono step-num">01</div><div class="step-title">Ham Fikir</div><div class="step-desc">Problemi netleştir, hedef kitleyi tanımla</div></div>
-  <div class="step-box"><div class="mono step-num">02</div><div class="step-title">48 Saat Prototip</div><div class="step-desc">Hızlıca ilk çalışan ürünü (MVP) kur</div></div>
-  <div class="step-box"><div class="mono step-num">03</div><div class="step-title">İlk Gerçek Kullanıcı</div><div class="step-desc">Geri bildirim topla ve modeli doğrula</div></div>
+  <div class="step-box"><div class="step-title">Ham Fikir</div><div class="step-desc">Problemi netleştir, hedef kitleyi tanımla</div></div>
+  <div class="step-box"><div class="step-title">48 Saat Prototip</div><div class="step-desc">Hızlıca ilk çalışan ürünü (MVP) kur</div></div>
+  <div class="step-box"><div class="step-title">İlk Gerçek Kullanıcı</div><div class="step-desc">Geri bildirim topla ve modeli doğrula</div></div>
 </div>`;
 $('#bn').innerHTML=V.map((v,i)=>`<article class="card reveal ${i==0?'card-hero':''} b-${i}" style="--d:${i}">
   <div>
-    <span class="mono n">0${i+1}</span>
-    <h3 class="t" style="margin-top:.65rem">${v[0]}</h3>
+    <h3 class="t" style="margin-top:.2rem">${v[0]}</h3>
     <p class="q">“${v[1]}”</p>
     <p class="d">${v[2]}</p>
   </div>
@@ -912,7 +906,6 @@ const FOCUS=[
 ];
 $('#pj').innerHTML=FOCUS.map((p,i)=>`<button type="button" class="card pc reveal" style="--d:${i}" data-focus="${p.n}">
   <svg viewBox="0 0 48 48" class="pi" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[p.k]}</svg>
-  <span class="mono pk">${p.c}</span>
   <span class="pn">${p.n}</span>
   <span class="pd">${p.p}</span>
   <span class="pc-cta">Bu alanda başvur →</span>
