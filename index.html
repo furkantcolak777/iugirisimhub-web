@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>İÜ Girişim Hub · Kampüs Venture Studio (Tamamlanmış Ön İzleme)</title>
+<title>İÜ Girişim Hub · Kampüs Venture Studio</title>
 <meta name="description" content="İstanbul Üniversitesi Girişim Hub — Fikirlerin çalışan prototiplere, doğrulanmış iş modellerine ve kurucu ekiplere dönüştüğü kampüs üretim stüdyosu.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -980,6 +980,7 @@ function kvkkHtml(id){
       <p><b>3. İşlenme Amaçları ve Hukuki Sebep:</b> Verileriniz; topluluk üyelik koordinasyonu, etkinlik ve buluşma duyurularının iletilmesi, proje/MVP ön değerlendirme süreçlerinin yürütülmesi ve kurucu ortak eşleştirme faaliyetlerinin gerçekleştirilmesi amaçlarıyla KVKK’nın 5. maddesinde belirtilen ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla meşru menfaat ve açık rıza hukuki sebeplerine dayalı olarak işlenmektedir.</p>
       <p><b>4. Verilerin Aktarılması ve Yurt Dışı Saklama:</b> Kişisel verileriniz üçüncü kişilere ticari amaçla satılmaz veya paylaşılmaz. Başvuruların kayıt ve koordinasyonu amacıyla yalnızca kulüp yönetim ekibinin erişimine açık olmak üzere yurt dışında sunucuları bulunan Google altyapısı (Google Sheets / Google Apps Script) kullanılmakta olup bu kapsamda yurt dışına veri aktarımı gerçekleşmektedir.</p>
       <p><b>5. Saklama Süresi ve Haklarınız (Madde 11):</b> Verileriniz ilgili dönem/topluluk faaliyeti boyunca veya silme talebiniz ulaşana kadar saklanır. KVKK’nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme haklarına sahipsiniz. Taleplerinizi <b>iuiugirisimhub@gmail.com</b> adresine iletebilirsiniz.</p>
+      <p><b>6. Gizlilik ve Fikri Mülkiyet Notu:</b> Ön değerlendirme süreci gizlilik sözleşmesi (NDA) taahhüdü içermez; hassas veya ticari sır niteliğindeki detayları paylaşmamanız önerilir.</p>
     </div>
     <small class="er" id="${id}e"></small>
   </div>`;
@@ -1073,7 +1074,7 @@ function renderEcoForm(){
       box.innerHTML=`<div class="mode-extra">
         <div class="fl"><label for="e-pn">Proje / Fikir Adı (varsa)</label><input id="e-pn" name="pn" class="in" placeholder="Henüz isim yoksa geçici bir ad yazabilirsin"><small class="er" id="e-pne"></small></div>
         <div class="fl"><label for="e-pcat">Odak / Sektör Kategorisi</label><select id="e-pcat" name="pcat" class="in"><option value="">Seçiniz</option><option>Yapay Zekâ &amp; Otomasyon</option><option>Sürdürülebilirlik &amp; İklim</option><option>Fintech &amp; Mikro İşletme</option><option>B2B SaaS &amp; Eğitim</option><option>Diğer</option></select><small class="er" id="e-pcate"></small></div>
-        <div class="fl"><label for="e-pprob">Çözülen Temel Problem ve Hedef Kitle</label><textarea id="e-pprob" name="pprob" rows="2" class="in" placeholder="Kısaca neyi çözüyorsun?"></textarea><small class="er" id="e-pprobe"></small></div>
+        <div class="fl"><label for="e-pprob">Çözülen Temel Problem ve Hedef Kitle</label><textarea id="e-pprob" name="pprob" rows="2" class="in" placeholder="Kısaca neyi çözüyorsun?"></textarea><span class="hint">Ön değerlendirme süreci gizlilik sözleşmesi (NDA) taahhüdü içermez; hassas/ticari sır niteliğindeki detayları paylaşmamanız önerilir.</span><small class="er" id="e-pprobe"></small></div>
         <div class="fl"><label for="e-ppart">Ortağınız var mı? Kurucu ortak arıyor musunuz?</label><input id="e-ppart" name="ppart" class="in" placeholder="Örn: Tek başımayım, yazılımcı ortak arıyorum"><small class="er" id="e-pparte"></small></div>
         <div class="fl"><label for="e-pextra">Eklemek istediğiniz bir şey var mı?</label><textarea id="e-pextra" name="pextra" rows="2" class="in" placeholder="Varsa GitHub, sunum linki veya ekstra notun..."></textarea></div>
       </div>`;
@@ -1142,7 +1143,7 @@ function renderIdeaForm(opts={}){
     <div class="fl"><label for="i-contact">Telefon / E-posta</label><input id="i-contact" name="contact" class="in" placeholder="05XX... veya e-posta"><small class="er" id="i-contacte"></small></div>
     <div class="fl"><label for="i-pn">Proje adı (varsa)</label><input id="i-pn" name="pn" class="in" placeholder="Henüz isim yoksa boş bırakabilirsin"><small class="er" id="i-pne"></small></div>
     <div class="fl"><label for="i-cat">Odak / Sektör kategorisi</label><select id="i-cat" name="cat" class="in"><option value="">Seçiniz</option>${['Yapay Zekâ & Otomasyon','Sürdürülebilirlik & İklim','Fintech & Mikro İşletme','B2B SaaS & Eğitim','Diğer'].map(x=>`<option ${catHint===x?'selected':''}>${x}</option>`).join('')}</select><small class="er" id="i-cate"></small></div>
-    <div class="fl"><label for="i-prob">Çözülen temel problem ve hedef kitle</label><textarea id="i-prob" name="prob" rows="3" class="in"></textarea><small class="er" id="i-probe"></small></div>
+    <div class="fl"><label for="i-prob">Çözülen temel problem ve hedef kitle</label><textarea id="i-prob" name="prob" rows="3" class="in"></textarea><span class="hint">Ön değerlendirme süreci gizlilik sözleşmesi (NDA) taahhüdü içermez; hassas/ticari sır niteliğindeki detayları paylaşmamanız önerilir.</span><small class="er" id="i-probe"></small></div>
     <div class="fl"><label for="i-partner">Ortağınız var mı? Kurucu ortak arıyor musunuz?</label><input id="i-partner" name="partner" class="in" placeholder="Örn: Tek başımayım, yazılımcı ortak arıyorum"><small class="er" id="i-partnere"></small></div>
     <div class="fl"><label for="i-notes">Eklemek istediğiniz bir şey var mı?</label><textarea id="i-notes" name="notes" rows="2" class="in" placeholder="Varsa GitHub, sunum linki veya ekstra notun..."></textarea></div>
     ${kvkkHtml('i-kvkk')}
