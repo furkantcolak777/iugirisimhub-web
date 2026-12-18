@@ -372,6 +372,22 @@ input:focus-visible+.seg{outline:2px solid var(--gold);outline-offset:3px}
 @keyframes dynIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .kvkk{display:flex;align-items:flex-start;gap:.6rem;font-size:.82rem;line-height:1.45;color:rgba(74,14,23,.88);cursor:pointer}
 .kvkk input{margin-top:.2rem;accent-color:var(--bord);width:16px;height:16px;flex:none}
+.kvkk-wrap{display:grid;gap:.35rem}
+.kvkk-link{text-decoration:underline;text-underline-offset:3px;font-weight:700;cursor:pointer;color:var(--bord)}
+.kvkk-box{
+  background:rgba(74,14,23,.05);
+  border:1px solid rgba(74,14,23,.18);
+  border-radius:12px;
+  padding:.85rem 1rem;
+  font-size:.76rem;
+  line-height:1.5;
+  color:rgba(74,14,23,.9);
+  max-height:11.5rem;
+  overflow:auto;
+}
+.kvkk-box[hidden]{display:none}
+.kvkk-box p+p{margin-top:.45rem}
+.kvkk-box b{color:var(--bord)}
 .transfer-badge{
   display:inline-flex;align-items:center;gap:.4rem;
   background:rgba(110,20,35,.1);border:1px solid rgba(110,20,35,.25);
@@ -951,6 +967,30 @@ function match(){
 $('#mc').onchange=match;match();
 
 /* ---- Başvuru formları ---- */
+/* Ortak KVKK Aydınlatma Metni bloğu */
+function kvkkHtml(id){
+  return `<div class="kvkk-wrap">
+    <label class="kvkk">
+      <input type="checkbox" name="kvkk">
+      <span><button type="button" class="kvkk-link" data-kvkk-toggle="${id}">KVKK Aydınlatma Metni</button>’ni okudum, anladım ve bilgilerimin işlenmesini onaylıyorum.</span>
+    </label>
+    <div class="kvkk-box" id="${id}" hidden>
+      <p><b>1. Veri Sorumlusu:</b> 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca kişisel verileriniz, İstanbul Üniversitesi Girişim Hub (“Girişim Hub”) tarafından aşağıda açıklanan kapsamda işlenmektedir. İletişim: <b>iuiugirisimhub@gmail.com</b></p>
+      <p><b>2. İşlenen Kişisel Veriler:</b> Form türüne göre ad-soyad, telefon numarası, e-posta adresi, üniversite/fakülte/bölüm/sınıf veya kurum/pozisyon/deneyim bilgileri, yetkinlik etiketleri, motivasyon metni ve paylaştığınız proje/ortaklık bilgileri.</p>
+      <p><b>3. İşlenme Amaçları ve Hukuki Sebep:</b> Verileriniz; topluluk üyelik koordinasyonu, etkinlik ve buluşma duyurularının iletilmesi, proje/MVP ön değerlendirme süreçlerinin yürütülmesi ve kurucu ortak eşleştirme faaliyetlerinin gerçekleştirilmesi amaçlarıyla KVKK’nın 5. maddesinde belirtilen ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla meşru menfaat ve açık rıza hukuki sebeplerine dayalı olarak işlenmektedir.</p>
+      <p><b>4. Verilerin Aktarılması ve Yurt Dışı Saklama:</b> Kişisel verileriniz üçüncü kişilere ticari amaçla satılmaz veya paylaşılmaz. Başvuruların kayıt ve koordinasyonu amacıyla yalnızca kulüp yönetim ekibinin erişimine açık olmak üzere yurt dışında sunucuları bulunan Google altyapısı (Google Sheets / Google Apps Script) kullanılmakta olup bu kapsamda yurt dışına veri aktarımı gerçekleşmektedir.</p>
+      <p><b>5. Saklama Süresi ve Haklarınız (Madde 11):</b> Verileriniz ilgili dönem/topluluk faaliyeti boyunca veya silme talebiniz ulaşana kadar saklanır. KVKK’nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme haklarına sahipsiniz. Taleplerinizi <b>iuiugirisimhub@gmail.com</b> adresine iletebilirsiniz.</p>
+    </div>
+    <small class="er" id="${id}e"></small>
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-kvkk-toggle]');
+  if(!t)return;
+  e.preventDefault();
+  const box=document.getElementById(t.dataset.kvkkToggle);
+  if(box)box.hidden=!box.hidden;
+});
 function successScreen(formEl,titleText,subText){
   formEl.innerHTML=`<div class="ok-box" tabindex="-1">
     <h3 class="t" style="color:var(--bord)">${titleText}</h3>
@@ -999,7 +1039,7 @@ function renderEcoForm(){
     </fieldset>
     <div id="e-mode-extra"></div>
 
-    <div><label class="kvkk"><input type="checkbox" name="kvkk"><span>İÜ Girişim Hub topluluk koordinasyonu ve etkinlik bilgilendirmeleri kapsamında iletişim bilgilerimin işlenmesini onaylıyorum (KVKK).</span></label><small class="er" id="e-kvkke"></small></div>
+    ${kvkkHtml('e-kvkk')}
     <button class="btn bk" type="submit" id="e-sub">Başvuruyu Gönder</button>
   `;
 
@@ -1105,7 +1145,7 @@ function renderIdeaForm(opts={}){
     <div class="fl"><label for="i-prob">Çözülen temel problem ve hedef kitle</label><textarea id="i-prob" name="prob" rows="3" class="in"></textarea><small class="er" id="i-probe"></small></div>
     <div class="fl"><label for="i-partner">Ortağınız var mı? Kurucu ortak arıyor musunuz?</label><input id="i-partner" name="partner" class="in" placeholder="Örn: Tek başımayım, yazılımcı ortak arıyorum"><small class="er" id="i-partnere"></small></div>
     <div class="fl"><label for="i-notes">Eklemek istediğiniz bir şey var mı?</label><textarea id="i-notes" name="notes" rows="2" class="in" placeholder="Varsa GitHub, sunum linki veya ekstra notun..."></textarea></div>
-    <div><label class="kvkk"><input type="checkbox" name="kvkk"><span>Paylaştığım proje/başvuru bilgilerinin kurucu eşleştirme ve ön değerlendirme amacıyla kullanılmasını onaylıyorum (KVKK).</span></label><small class="er" id="i-kvkke"></small></div>
+    ${kvkkHtml('i-kvkk')}
     <button class="btn bk" type="submit" id="i-sub">Başvuruyu ve Değerlendirmeye Gönder</button>
   `;
   f.onsubmit=e=>{
@@ -1147,7 +1187,7 @@ function renderCofounderForm(opts={}){
     </div><small class="er" id="c-ske"></small></fieldset>
     <div class="fl"><label for="c-partner">Ortağınız var mı? Kurucu ortak arıyor musunuz?</label><input id="c-partner" name="partner" class="in" placeholder="Örn: Tek başımayım, bir ekibe ortak olarak katılmak istiyorum"><small class="er" id="c-partnere"></small></div>
     <div class="fl"><label for="c-notes">Eklemek istediğiniz bir şey var mı?</label><textarea id="c-notes" name="notes" rows="2" class="in" placeholder="Varsa GitHub, sunum linki veya ekstra notun..."></textarea></div>
-    <div><label class="kvkk"><input type="checkbox" name="kvkk"><span>Paylaştığım proje/başvuru bilgilerinin kurucu eşleştirme ve ön değerlendirme amacıyla kullanılmasını onaylıyorum (KVKK).</span></label><small class="er" id="c-kvkke"></small></div>
+    ${kvkkHtml('c-kvkk')}
     <button class="btn bk" type="submit" id="c-sub">Başvuruyu ve Havuza Gönder</button>
   `;
   f.onsubmit=e=>{
